@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import { signIn } from "@auth/sveltekit/client";
+	import { signIn } from "#lib/auth-client.js";
 </script>
 
 <svelte:head>

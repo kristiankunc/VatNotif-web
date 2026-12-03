@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { hideError, getErrorState } from "$lib/stores/error.svelte";
+	import { hideError, getErrorState } from "#lib/stores/error.svelte.js";
 
 	let error = getErrorState();
 </script>

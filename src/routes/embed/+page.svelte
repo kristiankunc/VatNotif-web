@@ -1,8 +1,8 @@
 <script lang="ts">
 	import ColorPicker from "svelte-awesome-color-picker";
-	import { showError } from "$lib/stores/error.svelte";
-	import { addToast } from "$lib/stores/toast.svelte";
-	import { mdToText, mdToTitle } from "$lib/string-format.js";
+	import { showError } from "#lib/stores/error.svelte.js";
+	import { addToast } from "#lib/stores/toast.svelte.js";
+	import { mdToText, mdToTitle } from "#lib/string-format.js";
 
 	let { data } = $props();
 

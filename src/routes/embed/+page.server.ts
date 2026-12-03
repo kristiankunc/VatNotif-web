@@ -1,12 +1,12 @@
-import { validateFormData } from "$lib/form";
+import { validateFormData } from "#lib/form.js";
 import { error, fail, type Actions, type ServerLoad } from "@sveltejs/kit";
-import { prisma } from "$lib/prisma";
-import { DiscordHelper } from "$lib/discord-embeds";
+import { prisma } from "#lib/prisma.js";
+import { DiscordHelper } from "#lib/discord-embeds.js";
 
 export const load: ServerLoad = async ({ locals }) => {
 	const sesh = await locals.auth();
 
-	if (!sesh) error(401, { message: "Unauthorized" });
+	if (!sesh) error(401, "Unauthorized");
 
 	let embeds = await prisma.discordEmbed.findMany({
 		where: { cid: sesh.user.cid },

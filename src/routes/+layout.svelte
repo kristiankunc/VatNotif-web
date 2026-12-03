@@ -1,11 +1,11 @@
 <script lang="ts">
-	import "$lib/app.css";
-	import Navbar from "$lib/components/Navbar.svelte";
+	import "#lib/app.css";
+	import Navbar from "#lib/components/Navbar.svelte";
 	import { page } from "$app/state";
-	import Error from "$lib/components/Error.svelte";
-	import { showError } from "$lib/stores/error.svelte";
-	import Footer from "$lib/components/Footer.svelte";
-	import Toast from "$lib/components/Toast.svelte";
+	import Error from "#lib/components/Error.svelte";
+	import { showError } from "#lib/stores/error.svelte.js";
+	import Footer from "#lib/components/Footer.svelte";
+	import Toast from "#lib/components/Toast.svelte";
 
 	let { children }: { children?: import("svelte").Snippet } = $props();
 

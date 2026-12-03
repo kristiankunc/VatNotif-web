@@ -1,27 +1,28 @@
-import { SvelteKitAuth } from "@auth/sveltekit";
-import dotenv from "dotenv";
+import { skipCSRFCheck } from "@auth/core";
+import type { AuthConfig } from "@auth/core";
+import { AUTH_SECRET, VATSIM_AUTH_URL, VATSIM_CLIENT_ID, VATSIM_CLIENT_SECRET } from "$app/env/private";
 
-dotenv.config();
-
-export const auth = SvelteKitAuth({
+export const authConfig: AuthConfig = {
+	basePath: "/auth",
 	trustHost: true,
+	skipCSRFCheck,
 	providers: [
 		{
 			id: "vatsim",
 			name: "VATSIM Connect",
 			type: "oauth",
 			authorization: {
-				url: `${process.env.VATSIM_AUTH_URL}/oauth/authorize?response_type=code`,
+				url: `${VATSIM_AUTH_URL}/oauth/authorize?response_type=code`,
 				params: {
 					scope: "full_name"
 				}
 			},
-			clientId: process.env.VATSIM_CLIENT_ID,
-			clientSecret: process.env.VATSIM_CLIENT_SECRET,
+			clientId: VATSIM_CLIENT_ID,
+			clientSecret: VATSIM_CLIENT_SECRET,
 			token: {
-				url: `${process.env.VATSIM_AUTH_URL}/oauth/token`
+				url: `${VATSIM_AUTH_URL}/oauth/token`
 			},
-			userinfo: `${process.env.VATSIM_AUTH_URL}/api/user`,
+			userinfo: `${VATSIM_AUTH_URL}/api/user`,
 			async profile(profile) {
 				return {
 					cid: Number.parseInt(profile.data.cid),
@@ -33,9 +34,9 @@ export const auth = SvelteKitAuth({
 		}
 	],
 	callbacks: {
-		async session({ session, token, newSession, trigger }) {
+		async session({ session, token }) {
 			if (session && token) {
-				let u = token.user as Record<string, unknown>;
+				const u = token.user as Record<string, unknown>;
 				delete u["tokens"];
 
 				session.user = u as unknown as typeof session.user;
@@ -43,7 +44,7 @@ export const auth = SvelteKitAuth({
 
 			return session;
 		},
-		async jwt({ token, user, account, profile, trigger, session }) {
+		async jwt({ token, user, account }) {
 			if (token && user) {
 				(token as Record<string, unknown>).user = user;
 
@@ -61,5 +62,5 @@ export const auth = SvelteKitAuth({
 		strategy: "jwt",
 		maxAge: 30 * 24 * 60 * 60 // 30 days
 	},
-	secret: process.env.AUTH_SECRET
-});
+	secret: AUTH_SECRET
+};

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getToasts, removeToast, type ToastType } from "$lib/stores/toast.svelte";
+	import { getToasts, removeToast, type ToastType } from "#lib/stores/toast.svelte.js";
 
 	let toasts = $derived(getToasts());
 

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from "$app/state";
-	import { signIn, signOut } from "@auth/sveltekit/client";
+	import { signIn, signOut } from "#lib/auth-client.js";
 
 	let menuOpen = $state(false);
 </script>

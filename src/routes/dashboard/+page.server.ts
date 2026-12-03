@@ -1,12 +1,12 @@
-import { prisma } from "$lib/prisma";
+import { prisma } from "#lib/prisma.js";
 import { error, fail, type Load, type ServerLoad } from "@sveltejs/kit";
 import type { Actions } from "./$types";
-import { isCallsign } from "$lib/callsign";
+import { isCallsign } from "#lib/callsign.js";
 
 export const load: ServerLoad = async ({ locals }) => {
 	const session = await locals.auth();
 
-	if (!session) error(401, { message: "Unauthorized" });
+	if (!session) error(401, "Unauthorized");
 
 	const watchedCallsigns = await prisma.watchedCallsign.findMany({
 		where: {

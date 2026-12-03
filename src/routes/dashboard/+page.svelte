@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { isCallsign } from "$lib/callsign";
-	import { showError } from "$lib/stores/error.svelte";
+	import { isCallsign } from "#lib/callsign.js";
+	import { showError } from "#lib/stores/error.svelte.js";
 
 	let { data } = $props();
 

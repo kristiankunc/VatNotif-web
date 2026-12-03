@@ -1,27 +1,17 @@
-// See https://kit.svelte.dev/docs/types#app
-// for information about these interfaces
+import type { Session } from "@auth/core/types";
+
 declare global {
 	namespace App {
-		// interface Error {}
-		// interface Locals {}
-		interface PageData {
-			session?: {
-				user: {
-					cid: number;
-					name_first: string;
-					name_last: string;
-					name: string;
-					id: string;
-				};
-				expires: string;
-			};
+		interface Locals {
+			auth: () => Promise<Session | null>;
 		}
-		// interface PageState {}
-		// interface Platform {}
+		interface PageData {
+			session?: Session | null;
+		}
 	}
 }
 
-declare module "@auth/sveltekit" {
+declare module "@auth/core/types" {
 	interface Session {
 		user: {
 			cid: number;
